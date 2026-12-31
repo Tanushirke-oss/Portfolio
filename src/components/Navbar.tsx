@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../data/portfolio';
+import { scrollToSection } from '../utils/scroll';
 
 export const Navbar: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [activeSection, setActiveSection] = useState<string>('home');
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
@@ -52,10 +54,7 @@ export const Navbar: React.FC = () => {
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -104,6 +103,7 @@ export const Navbar: React.FC = () => {
                   className={`relative py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-200 ${
                     isActive ? 'text-gold-soft' : 'text-ivory-muted hover:text-ivory'
                   }`}
+                  aria-current={isActive ? 'location' : undefined}
                 >
                   {item.label}
                   {isActive && (
@@ -125,6 +125,7 @@ export const Navbar: React.FC = () => {
           onClick={() => setMobileOpen((prev) => !prev)}
           className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-gold-line/70 text-ivory hover:border-gold hover:text-gold-soft transition-colors"
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
           {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -142,10 +143,11 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
+            id="mobile-navigation"
+            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
+            exit={prefersReducedMotion ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
             className="md:hidden overflow-hidden bg-stone-950/98 border-b border-gold-line/70"
           >
             <ul className="px-6 py-5 space-y-1">
@@ -162,6 +164,7 @@ export const Navbar: React.FC = () => {
                       className={`flex items-center justify-between py-3 border-b border-gold-line/35 font-mono text-xs uppercase tracking-[0.22em] transition-colors ${
                         isActive ? 'text-gold-soft' : 'text-ivory-muted hover:text-ivory'
                       }`}
+                      aria-current={isActive ? 'location' : undefined}
                     >
                       <span>{item.label}</span>
                       <span className="text-[10px] text-ivory-dim">0{idx + 1}</span>

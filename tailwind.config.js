@@ -28,15 +28,6 @@ export default {
           DEFAULT: '#8E5B3E',
           muted: '#6E4730',
         },
-        bakery: {
-          cream: '#F6EFE3',
-          alabaster: '#FBF7F0',
-          blush: '#DEC1B6',
-          rose: '#A9786C',
-          espresso: '#35221C',
-          cocoa: '#6B4D42',
-          champagne: '#B69469',
-        },
       },
       fontFamily: {
         display: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],

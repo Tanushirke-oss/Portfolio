@@ -33,13 +33,17 @@ export const ExplorationSection: React.FC = () => {
               </p>
               <ul className="border-t border-gold-line/55">
                 {EXPLORATION_CONTENT.interests.map((interest, idx) => (
-                  <li
+                  <motion.li
                     key={interest}
-                    className="flex items-center justify-between py-3.5 border-b border-gold-line/40 text-sm sm:text-base text-ivory/90"
+                    initial={prefersReducedMotion ? undefined : { opacity: 0, x: -8 }}
+                    whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.7 }}
+                    transition={{ duration: 0.4, delay: idx * 0.06 }}
+                    className="group flex items-center justify-between py-3.5 border-b border-gold-line/40 text-sm sm:text-base text-ivory/90 transition-colors hover:text-gold-soft"
                   >
                     <span>{interest}</span>
-                    <span className="font-mono text-[10px] text-ivory-dim">0{idx + 1}</span>
-                  </li>
+                    <span className="font-mono text-[10px] text-ivory-dim transition-colors group-hover:text-gold">0{idx + 1}</span>
+                  </motion.li>
                 ))}
               </ul>
             </motion.div>
@@ -47,8 +51,8 @@ export const ExplorationSection: React.FC = () => {
 
           {/* Right column: in-progress project brief */}
           <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, x: 12 }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, delay: 0.14 }}
             className="lg:col-span-7 plate-corners border border-gold-line/75 bg-stone-900/75 p-7 sm:p-9"

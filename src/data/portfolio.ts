@@ -90,10 +90,11 @@ export const SKILL_DETAILS: SkillDetail[] = [
 ];
 
 export const ODINEYE_PROJECT = {
-  number: '01',
+  number: '02',
   category: 'Gamified Productivity Web Application',
+  headline: 'Complete a task. Focus your mind. Unlock the next challenge.',
   description:
-    "OdinEye is a gamified productivity web application inspired by Odin's sacrifice for wisdom and runes. It combines everyday productivity tools with a quest-like experience.",
+    "OdinEye is a gamified productivity web application inspired by Odin's sacrifice for wisdom and the symbolism of runes. It connects task completion and focused work with task-gated word puzzles, making progress part of an interactive challenge.",
   features: [
     'To-do list',
     'Focus timer',
@@ -102,16 +103,20 @@ export const ODINEYE_PROJECT = {
     "Today's Visions section",
     'Interactive word puzzle experience',
   ],
+  technologies: ['React', 'TypeScript', 'Vite'],
   liveUrl: 'https://odin-eye-brown.vercel.app/',
   githubUrl: 'https://github.com/Tanushirke-oss/OdinEye',
 };
 
 export const WHISK_FROST_PROJECT = {
-  number: '02',
+  number: '01',
   title: 'Whisk & Frost',
   category: 'Interactive Custom Cake Design & Ordering',
+  headline: 'Your imagination. Your cake. Your creation.',
   description:
-    'An interactive cake-designing and ordering website where users build a custom cake rather than choosing only from a catalogue. They personalise its flavour, size, tiers, frosting and toppings, watch the preview update and see the price respond to their selections. Signature cakes, a cart and an ordering flow round out the experience.',
+    'An interactive cake-designing experience where users build personalised cakes from scratch. Choose flavours, sizes, tiers, frosting and toppings, watch the design take shape through a live preview, and see the price respond to every choice.',
+  difference:
+    'Users create a cake around their own choices instead of selecting only from a catalogue of pre-designed cakes.',
   features: [
     { title: 'Custom Cake Builder', description: 'Build a personalised cake from available options instead of selecting only a pre-designed cake.' },
     { title: 'Live Cake Preview', description: 'See the cake preview change as the design is customised.' },

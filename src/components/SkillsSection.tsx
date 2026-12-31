@@ -26,8 +26,11 @@ export const SkillsSection: React.FC = () => {
           {SKILL_GROUPS.map((group, idx) => (
             <motion.div
               key={group.code}
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
-              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              initial={prefersReducedMotion ? undefined : {
+                opacity: 0,
+                x: idx % 2 === 0 ? -10 : 10,
+              }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 py-9 sm:py-11 border-b border-gold-line/55 hover:border-gold/60 transition-colors duration-300"
@@ -48,11 +51,13 @@ export const SkillsSection: React.FC = () => {
               {/* Interactive technical entries */}
               <div className="lg:col-span-7 flex flex-wrap items-center gap-3 lg:pl-4">
                 {group.items.map((item) => (
-                  <button
+                  <motion.button
                     key={item}
                     type="button"
                     onClick={() => setActiveSkill(item)}
                     aria-pressed={activeSkill === item}
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                     className={`inline-flex items-center gap-2.5 px-4 py-2.5 border text-sm transition-all duration-250 ${
                       activeSkill === item
                         ? 'border-gold bg-gold text-obsidian'
@@ -64,7 +69,7 @@ export const SkillsSection: React.FC = () => {
                       aria-hidden="true"
                     />
                     <span>{item}</span>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </motion.div>

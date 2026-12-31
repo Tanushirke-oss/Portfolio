@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { HERO_CONTENT } from '../data/portfolio';
+import { scrollToSection } from '../utils/scroll';
 
 export const HeroSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -79,7 +80,7 @@ export const HeroSection: React.FC = () => {
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                  scrollToSection('projects');
                 }}
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gold text-obsidian font-mono text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-gold-soft transition-colors duration-250"
               >
@@ -91,7 +92,7 @@ export const HeroSection: React.FC = () => {
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  scrollToSection('contact');
                 }}
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 border border-gold-line text-ivory font-mono text-[11px] uppercase tracking-[0.2em] hover:border-gold hover:text-gold-soft transition-colors duration-250"
               >
@@ -116,7 +117,6 @@ export const HeroSection: React.FC = () => {
                   src="/images/tanushree.jpg"
                   alt="Portrait of Tanushree Shirke"
                   className="h-full w-full object-cover object-center"
-                  fetchPriority="high"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute left-5 right-5 bottom-5 flex items-end justify-between gap-4">
@@ -140,7 +140,7 @@ export const HeroSection: React.FC = () => {
             href="#about"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+              scrollToSection('about');
             }}
             className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-ivory-dim hover:text-gold-soft transition-colors"
           >

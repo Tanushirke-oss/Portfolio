@@ -1,14 +1,20 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { scrollToTop } from '../utils/scroll';
 
 export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <footer className="border-t border-gold-line/45 bg-obsidian">
+    <motion.footer
+      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.45 }}
+      className="border-t border-gold-line/45 bg-obsidian"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
@@ -30,7 +36,7 @@ export const Footer: React.FC = () => {
           </span>
           <a
             href="mailto:tanu.shirke06@gmail.com"
-            className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory-dim hover:text-gold-soft"
+            className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory-dim transition-colors hover:text-gold-soft"
           >
             Email
           </a>
@@ -38,7 +44,7 @@ export const Footer: React.FC = () => {
             href="https://github.com/Tanushirke-oss"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory-dim hover:text-gold-soft"
+            className="font-mono text-[10px] tracking-[0.16em] uppercase text-ivory-dim transition-colors hover:text-gold-soft"
           >
             GitHub
           </a>
@@ -53,6 +59,6 @@ export const Footer: React.FC = () => {
           </button>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };

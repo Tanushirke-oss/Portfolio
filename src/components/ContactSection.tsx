@@ -54,7 +54,13 @@ export const ContactSection: React.FC = () => {
 
               <div className="mt-10 border-t border-gold-line/60">
                 {/* Email */}
-                <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors">
+                <motion.div
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.45, delay: 0.05 }}
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
+                >
                   <div className="flex items-start gap-4">
                     <Mail className="w-4 h-4 text-gold mt-1 shrink-0" strokeWidth={1.6} />
                     <div>
@@ -98,11 +104,15 @@ export const ContactSection: React.FC = () => {
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Phone */}
-                <a
+                <motion.a
                   href={CONTACT_CONTENT.phoneHref}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.45, delay: 0.08 }}
                   className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
                 >
                   <div className="flex items-start gap-4">
@@ -120,13 +130,17 @@ export const ContactSection: React.FC = () => {
                     <span>Call</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
-                </a>
+                </motion.a>
 
                 {/* GitHub */}
-                <a
+                <motion.a
                   href={CONTACT_CONTENT.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.45, delay: 0.12 }}
                   className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
                 >
                   <div className="flex items-start gap-4">
@@ -144,7 +158,7 @@ export const ContactSection: React.FC = () => {
                     <span>Open Profile</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
-                </a>
+                </motion.a>
               </div>
             </div>
           </div>

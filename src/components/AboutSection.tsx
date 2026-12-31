@@ -16,16 +16,18 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-7">
             <SectionHeading eyebrow={ABOUT_CONTENT.eyebrow} title={ABOUT_CONTENT.title} />
 
-            <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 pl-0 sm:pl-8 sm:border-l border-gold-line/60 space-y-6"
-            >
+            <div className="mt-10 pl-0 sm:pl-8 sm:border-l border-gold-line/60 space-y-6">
               {ABOUT_CONTENT.paragraphs.map((para, index) => (
-                <p
+                <motion.p
                   key={index}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: -8 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={
                     index === 0
                       ? 'font-serif text-xl sm:text-2xl leading-[1.6] text-ivory/95 font-normal'
@@ -33,15 +35,15 @@ export const AboutSection: React.FC = () => {
                   }
                 >
                   {para}
-                </p>
+                </motion.p>
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* Education */}
           <motion.aside
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 22 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, x: 16 }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 lg:mt-16"

@@ -40,6 +40,7 @@ export const PipelineDiagram: React.FC<PipelineDiagramProps> = ({ stages }) => {
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 onMouseEnter={() => setActiveIndex(index)}
+                aria-pressed={isActive}
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 10 }}
                 whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
