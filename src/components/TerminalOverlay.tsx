@@ -1,14 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Terminal, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 type Line = { prompt?: boolean; text: string };
 
-export const TerminalOverlay: React.FC = () => {
-  const [open, setOpen] = useState(false);
+interface TerminalOverlayProps {
+  open: boolean;
+  onClose: () => void;
+  onOpen: () => void;
+}
+
+export const TerminalOverlay: React.FC<TerminalOverlayProps> = ({
+  open,
+  onClose,
+  onOpen,
+}) => {
   const [input, setInput] = useState('');
   const [lines, setLines] = useState<Line[]>([
-    { text: 'Portfolio terminal — type "help" for available commands.' },
+    { text: 'Scholar Terminal — type "help" to browse the archive.' },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -17,16 +26,17 @@ export const TerminalOverlay: React.FC = () => {
     const handleKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setOpen(true);
+        if (open) onClose();
+        else onOpen();
       }
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape' && open) onClose();
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [open, onClose, onOpen]);
 
   useEffect(() => {
-    if (open) window.setTimeout(() => inputRef.current?.focus(), 50);
+    if (open) window.setTimeout(() => inputRef.current?.focus(), 60);
   }, [open]);
 
   const runCommand = (command: string) => {
@@ -36,84 +46,96 @@ export const TerminalOverlay: React.FC = () => {
       return;
     }
     if (value === 'exit') {
-      setOpen(false);
+      onClose();
       return;
     }
 
     const responses: Record<string, string> = {
-      help: 'Available commands: help, about, skills, projects, contact, clear, exit',
-      about: 'Tanushree Shirke — Computer Engineering student, developer and technology explorer.',
-      skills: 'Python, C++, JavaScript, React.js, HTML, CSS, SQL, OpenCV, Machine Learning fundamentals and Arduino.',
-      projects: '01 OdinEye — live and GitHub. 02 Whisk & Frost — live and GitHub. 03 Visual Similar Product Finder — in progress.',
-      contact: 'Email: tanu.shirke06@gmail.com | GitHub: github.com/Tanushirke-oss',
+      help: 'Commands: help, about, skills, projects, exploring, contact, clear, exit',
+      about:
+        'Tanushree Shirke — Computer Engineering student at Universal College of Engineering (2024–2028).',
+      skills:
+        'Languages: Python, C++, SQL, JavaScript | Web: HTML, CSS, React.js | AI & CV: ML fundamentals, Computer Vision, OpenCV | Tools: Arduino, VS Code, Git, GitHub',
+      projects:
+        'I. OdinEye (Live & GitHub) · II. Whisk & Frost Custom Cake Builder (Live & GitHub) · III. Visual Similar Product Finder (In Progress)',
+      exploring:
+        'Computer Vision, Machine Learning, Software Development and building practical projects.',
+      contact:
+        'Email: tanu.shirke06@gmail.com | Phone: +91-7350673572 | GitHub: github.com/Tanushirke-oss',
     };
+
     setLines((current) => [
       ...current,
       { prompt: true, text: command },
-      { text: value === '' ? 'Enter a command.' : responses[value] ?? `Command not found: ${command}. Type "help" for available commands.` },
+      {
+        text:
+          value === ''
+            ? 'Enter a command. Type "help" for available commands.'
+            : responses[value] ?? `Command not found: ${command}. Type "help" to list commands.`,
+      },
     ]);
   };
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-20 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 border border-gold-line/70 bg-obsidian/92 text-gold-soft shadow-lg backdrop-blur-md font-mono text-[10px] uppercase tracking-[0.16em] hover:border-gold"
-        aria-label="Open portfolio terminal"
-      >
-        <Terminal className="w-4 h-4" />
-        <span className="hidden sm:inline">Terminal</span>
-        <span className="hidden md:inline text-ivory-dim">Ctrl K</span>
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
-            className="fixed z-[70] right-3 left-3 bottom-3 sm:right-6 sm:left-auto sm:bottom-6 w-auto sm:w-[440px] border border-gold-line/80 bg-[#0b0a08]/98 shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Portfolio terminal"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.22 }}
+          className="fixed z-[70] right-3 left-3 bottom-3 sm:right-6 sm:left-auto sm:bottom-6 w-auto sm:w-[460px] border-2 border-haldi bg-indigo-deep text-ivory indigo-shadow"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Scholar terminal"
+        >
+          <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-line">
+            <span className="font-mono text-[11px] tracking-[0.12em] text-haldi-soft">
+              Scholar Terminal · Ctrl+K
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1 text-ivory-dim hover:text-haldi-soft transition-colors"
+              aria-label="Close terminal"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div
+            className="h-64 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed text-ivory-muted"
+            onClick={() => inputRef.current?.focus()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gold-line/60">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-soft">Portfolio Terminal</span>
-              <button type="button" onClick={() => setOpen(false)} className="p-1 text-ivory-dim hover:text-gold" aria-label="Close terminal">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="h-64 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed text-ivory-muted" onClick={() => inputRef.current?.focus()}>
-              {lines.map((line, index) => (
-                <div key={index} className={line.prompt ? 'mt-2 text-gold-soft' : 'text-ivory-muted'}>
-                  {line.prompt && <span className="mr-2 text-gold">tanushree@portfolio:~$</span>}
-                  {line.text}
-                </div>
-              ))}
-              <form
-                className="mt-2 flex items-center"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  runCommand(input);
-                  setInput('');
-                }}
-              >
-                <label htmlFor="terminal-input" className="mr-2 text-gold">tanushree@portfolio:~$</label>
-                <input
-                  ref={inputRef}
-                  id="terminal-input"
-                  value={input}
-                  onChange={(event) => setInput(event.target.value)}
-                  className="min-w-0 flex-1 border-0 bg-transparent p-0 text-ivory outline-none"
-                  autoComplete="off"
-                  aria-label="Terminal command"
-                />
-              </form>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            {lines.map((line, index) => (
+              <div key={index} className={line.prompt ? 'mt-2 text-haldi-soft' : 'text-ivory-muted'}>
+                {line.prompt && <span className="mr-2 text-haldi-bright">nalanda:~$</span>}
+                {line.text}
+              </div>
+            ))}
+            <form
+              className="mt-2.5 flex items-center"
+              onSubmit={(event) => {
+                event.preventDefault();
+                runCommand(input);
+                setInput('');
+              }}
+            >
+              <label htmlFor="archive-terminal-input" className="mr-2 text-haldi-bright shrink-0">
+                nalanda:~$
+              </label>
+              <input
+                ref={inputRef}
+                id="archive-terminal-input"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                className="min-w-0 flex-1 border-0 bg-transparent p-0 text-ivory outline-none"
+                autoComplete="off"
+                aria-label="Terminal command input"
+              />
+            </form>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

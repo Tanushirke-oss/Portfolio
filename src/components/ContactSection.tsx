@@ -4,6 +4,8 @@ import { Mail, Phone, Github, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { CONTACT_CONTENT } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
 import { CommunicationSeal } from './CommunicationSeal';
+import { LotusDivider } from './OrnamentMotifs';
+import palmLeafImg from '../assets/images/palm_leaf_parchment_1798744702904.jpg';
 
 export const ContactSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -15,82 +17,93 @@ export const ContactSection: React.FC = () => {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard API may be restricted in some environments; mailto link remains primary.
       setCopied(false);
     }
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section
+      id="contact"
+      className="relative py-24 sm:py-32 bg-sand text-kajal border-t border-brass-line scroll-mt-16"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="engraved-rule mb-20 sm:mb-24" aria-hidden="true" />
+        <LotusDivider tone="light" className="mb-14 sm:mb-16" />
 
-        <div className="plate-corners border border-gold-line/70 bg-stone-900/60 p-7 sm:p-12 lg:p-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left column: communication seal */}
+        <div className="relative overflow-hidden temple-frame border-2 border-brass bg-sand-light folio-shadow">
+          <img
+            src={palmLeafImg}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.16] mix-blend-multiply"
+          />
+
+          <div className="relative z-10 p-7 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
-              whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.6 }}
               className="lg:col-span-4 flex flex-col items-center lg:items-start gap-5"
             >
               <CommunicationSeal />
               <div className="text-center lg:text-left">
-                <p className="font-serif text-xl text-ivory">{CONTACT_CONTENT.name}</p>
-                <p className="mt-1 font-mono text-[10px] tracking-[0.16em] uppercase text-ivory-dim max-w-[260px] leading-relaxed">
+                <p className="font-serif text-[26px] font-semibold text-kajal">
+                  {CONTACT_CONTENT.name}
+                </p>
+                <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-clay max-w-[260px] leading-relaxed">
                   {CONTACT_CONTENT.role}
                 </p>
               </div>
             </motion.div>
 
-            {/* Right column: direct engraved channels */}
             <div className="lg:col-span-8">
               <SectionHeading
+                number={CONTACT_CONTENT.sectionNumber}
                 eyebrow={CONTACT_CONTENT.eyebrow}
                 title={CONTACT_CONTENT.title}
-                subtitle="For project conversations, collaborations or a simple hello, send me a message."
+                subtitle={CONTACT_CONTENT.subtitle}
+                tone="light"
               />
 
-              <div className="mt-10 border-t border-gold-line/60">
+              <div className="mt-10 border-t border-brass divide-y divide-brass-line">
                 {/* Email */}
                 <motion.div
-                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 12 }}
                   whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.45, delay: 0.05 }}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
+                  transition={{ duration: 0.48, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6"
                 >
                   <div className="flex items-start gap-4">
-                    <Mail className="w-4 h-4 text-gold mt-1 shrink-0" strokeWidth={1.6} />
+                    <Mail className="w-4 h-4 text-sindoor mt-2 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory-dim">
-                        Electronic Mail
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-clay-muted">
+                        Email
                       </p>
                       <a
                         href={`mailto:${CONTACT_CONTENT.email}`}
-                        className="mt-1 inline-block font-serif text-xl sm:text-2xl text-ivory hover:text-gold-soft transition-colors break-all"
+                        className="mt-0.5 inline-block font-serif text-[24px] sm:text-[28px] font-semibold text-kajal hover:text-sindoor transition-colors break-all"
                       >
                         {CONTACT_CONTENT.email}
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 pl-8 sm:pl-0 shrink-0">
+                  <div className="flex items-center gap-2.5 pl-8 sm:pl-0 shrink-0">
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-gold-line/70 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory-muted hover:border-gold hover:text-gold-soft transition-colors"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 px-3.5 py-2 border border-brass text-[12px] font-medium text-kajal hover:border-sindoor hover:text-sindoor transition-colors"
                       aria-label="Copy email address"
                     >
                       {copied ? (
                         <>
-                          <Check className="w-3 h-3 text-gold" />
+                          <Check className="w-3.5 h-3.5 text-sindoor" />
                           <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3" />
+                          <Copy className="w-3.5 h-3.5" />
                           <span>Copy</span>
                         </>
                       )}
@@ -98,10 +111,10 @@ export const ContactSection: React.FC = () => {
 
                     <a
                       href={`mailto:${CONTACT_CONTENT.email}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-gold/55 text-gold-soft font-mono text-[10px] uppercase tracking-[0.16em] hover:bg-gold hover:text-obsidian transition-colors"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 px-4 py-2 border border-sindoor bg-sindoor text-ivory text-[12px] font-medium hover:bg-kajal hover:border-kajal transition-colors"
                     >
                       <span>Write</span>
-                      <ArrowUpRight className="w-3 h-3" />
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </motion.div>
@@ -109,26 +122,26 @@ export const ContactSection: React.FC = () => {
                 {/* Phone */}
                 <motion.a
                   href={CONTACT_CONTENT.phoneHref}
-                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 8 }}
-                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 12 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.45, delay: 0.08 }}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
+                  transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6"
                 >
                   <div className="flex items-start gap-4">
-                    <Phone className="w-4 h-4 text-gold mt-1 shrink-0" strokeWidth={1.6} />
+                    <Phone className="w-4 h-4 text-sindoor mt-2 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory-dim">
-                        Telephone
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-clay-muted">
+                        Phone
                       </p>
-                      <p className="mt-1 font-serif text-xl sm:text-2xl text-ivory group-hover:text-gold-soft transition-colors">
+                      <p className="mt-0.5 font-serif text-[24px] sm:text-[28px] font-semibold text-kajal group-hover:text-sindoor transition-colors tabular-nums">
                         {CONTACT_CONTENT.phoneDisplay}
                       </p>
                     </div>
                   </div>
-                  <span className="pl-8 sm:pl-0 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-soft/85 group-hover:text-gold transition-colors shrink-0">
+                  <span className="pl-8 sm:pl-0 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-sindoor font-medium shrink-0">
                     <span>Call</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>
                 </motion.a>
 
@@ -137,26 +150,26 @@ export const ContactSection: React.FC = () => {
                   href={CONTACT_CONTENT.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 12 }}
                   whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.45, delay: 0.12 }}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6 border-b border-gold-line/45 hover:border-gold/60 transition-colors"
+                  transition={{ duration: 0.48, delay: 0.19, ease: [0.22, 1, 0.36, 1] }}
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6"
                 >
                   <div className="flex items-start gap-4">
-                    <Github className="w-4 h-4 text-gold mt-1 shrink-0" strokeWidth={1.6} />
+                    <Github className="w-4 h-4 text-sindoor mt-2 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory-dim">
-                        Code Repository
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-clay-muted">
+                        GitHub
                       </p>
-                      <p className="mt-1 font-serif text-xl sm:text-2xl text-ivory group-hover:text-gold-soft transition-colors break-all">
+                      <p className="mt-0.5 font-serif text-[24px] sm:text-[28px] font-semibold text-kajal group-hover:text-sindoor transition-colors break-all">
                         {CONTACT_CONTENT.githubHandle}
                       </p>
                     </div>
                   </div>
-                  <span className="pl-8 sm:pl-0 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-soft/85 group-hover:text-gold transition-colors shrink-0">
+                  <span className="pl-8 sm:pl-0 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-sindoor font-medium shrink-0">
                     <span>Open Profile</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>
                 </motion.a>
               </div>

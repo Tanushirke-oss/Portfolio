@@ -1,382 +1,401 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
+import React, { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Github, Layers, LayoutList } from 'lucide-react';
 import {
-  EXPLORATION_CONTENT,
   ODINEYE_PROJECT,
+  VISUAL_FINDER_PROJECT,
   WHISK_FROST_PROJECT,
 } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
+import { LotusDivider } from './OrnamentMotifs';
+import { OdinEyeShowcase } from './OdinEyeShowcase';
+import { WhiskFrostShowcase } from './WhiskFrostShowcase';
+import { PipelineDiagram } from './PipelineDiagram';
+import palmLeafImg from '../assets/images/palm_leaf_parchment_1798744702904.jpg';
 
-interface ProjectLinkProps {
+type FolioId = 'odineye' | 'whiskfrost' | 'visualfinder';
+
+const FOLIO_TABS: { id: FolioId; roman: string; title: string; subtitle: string }[] = [
+  { id: 'odineye', roman: 'I', title: 'OdinEye', subtitle: 'Gamified Productivity' },
+  { id: 'whiskfrost', roman: 'II', title: 'Whisk & Frost', subtitle: 'Custom Cake Builder' },
+  { id: 'visualfinder', roman: 'III', title: 'Visual Similar Product Finder', subtitle: 'Computer Vision · In Progress' },
+];
+
+interface ActionBtnProps {
   href: string;
   children: React.ReactNode;
+  tone?: 'dark' | 'light';
   secondary?: boolean;
 }
 
-interface Feature {
-  title: string;
-  description: string;
-}
-
-const featureListVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.055 } },
-};
-
-const featureVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35 } },
-};
-
-const ProjectLink: React.FC<ProjectLinkProps> = ({
+const ActionBtn: React.FC<ActionBtnProps> = ({
   href,
   children,
+  tone = 'light',
   secondary = false,
-}) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`group inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-3 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-200 ${
-      secondary
-        ? 'border-gold-line text-ivory hover:border-gold hover:text-gold-soft'
-        : 'border-gold bg-gold text-obsidian hover:bg-gold-soft'
-    }`}
-  >
-    {children}
-    <ArrowUpRight
-      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      strokeWidth={1.7}
-      aria-hidden="true"
-    />
-  </a>
-);
+}) => {
+  const styles =
+    tone === 'dark'
+      ? secondary
+        ? 'border-haldi/65 text-ivory hover:bg-ivory hover:text-indigo-deep'
+        : 'border-haldi bg-haldi text-indigo-deep hover:bg-ivory hover:border-ivory font-semibold'
+      : secondary
+        ? 'border-brass text-kajal hover:bg-kajal hover:text-ivory hover:border-kajal'
+        : 'border-sindoor bg-sindoor text-ivory hover:bg-kajal hover:border-kajal font-semibold';
 
-const Technologies: React.FC<{ items: string[] }> = ({ items }) => (
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-ivory-dim">
-      Stack
-    </span>
-    {items.map((item) => (
-      <span key={item} className="font-mono text-[10px] text-ivory-muted">
-        {item}
-      </span>
-    ))}
-  </div>
-);
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group inline-flex min-h-[44px] items-center justify-center gap-2 border px-5 py-2.5 text-[12px] uppercase tracking-[0.12em] transition-colors duration-200 whitespace-nowrap ${styles}`}
+    >
+      {children}
+      <ArrowUpRight
+        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+    </a>
+  );
+};
 
-const FeatureList: React.FC<{
-  items: Feature[];
-  prefersReducedMotion: boolean | null;
-  columns?: boolean;
-}> = ({ items, prefersReducedMotion, columns = false }) => (
-  <motion.ul
-    variants={featureListVariants}
-    initial={prefersReducedMotion ? false : 'hidden'}
-    whileInView={prefersReducedMotion ? undefined : 'visible'}
-    viewport={{ once: true, amount: 0.2 }}
-    className={columns ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-7' : ''}
-  >
-    {items.map((feature, index) => (
-      <motion.li
-        key={feature.title}
-        variants={featureVariants}
-        className={`border-t border-gold-line/55 py-4 ${
-          index === 0 ? 'border-gold/65' : ''
-        }`}
-      >
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono text-[9px] tracking-[0.12em] text-gold/80">
-            0{index + 1}
-          </span>
-          <h4 className="font-medium text-sm text-ivory">{feature.title}</h4>
-        </div>
-        <p className="mt-1.5 pl-7 text-sm leading-relaxed text-ivory-muted">
-          {feature.description}
+const OdinEyeFolio: React.FC = () => (
+  <article className="relative overflow-hidden border-2 border-haldi/70 bg-indigo text-ivory p-6 sm:p-10 lg:p-12 indigo-shadow">
+    <div className="flex flex-wrap items-baseline justify-between gap-3 pb-6 border-b border-indigo-line">
+      <div className="flex flex-wrap items-baseline gap-3">
+        <span className="font-serif text-[34px] leading-none text-haldi-soft font-semibold">I.</span>
+        <p className="font-mono text-[11px] tracking-[0.14em] text-haldi-soft">
+          {ODINEYE_PROJECT.category}
         </p>
-      </motion.li>
-    ))}
-  </motion.ul>
+      </div>
+      <p className="font-mono text-[11px] text-ivory-dim">
+        {ODINEYE_PROJECT.technologies.join(' · ')}
+      </p>
+    </div>
+
+    <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div className="lg:col-span-6">
+        <h3 className="font-serif text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[1.02] text-ivory font-semibold">
+          {ODINEYE_PROJECT.title}
+        </h3>
+        <p className="mt-3 font-serif italic text-[23px] sm:text-[27px] text-haldi-soft leading-snug">
+          {ODINEYE_PROJECT.headline}
+        </p>
+        <p className="mt-5 text-[15.5px] leading-[1.78] text-ivory-muted font-light max-w-[58ch]">
+          {ODINEYE_PROJECT.description}
+        </p>
+
+        <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-7 border-t border-indigo-line">
+          {ODINEYE_PROJECT.features.map((feature, idx) => (
+            <li key={feature.title} className="py-3.5 border-b border-indigo-line/70">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono text-[10px] text-haldi-bright tabular-nums">
+                  0{idx + 1}
+                </span>
+                <h4 className="text-[14.5px] font-medium text-ivory">{feature.title}</h4>
+              </div>
+              <p className="mt-1 pl-6 text-[13px] leading-relaxed text-ivory-dim">
+                {feature.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ActionBtn href={ODINEYE_PROJECT.liveUrl} tone="dark">
+            Live Demo
+          </ActionBtn>
+          <ActionBtn href={ODINEYE_PROJECT.githubUrl} tone="dark" secondary>
+            <Github className="h-3.5 w-3.5" aria-hidden="true" />
+            GitHub
+          </ActionBtn>
+        </div>
+      </div>
+
+      <div className="lg:col-span-6">
+        <OdinEyeShowcase />
+      </div>
+    </div>
+  </article>
 );
 
-const CakeIllustration: React.FC = () => (
-  <svg
-    viewBox="0 0 300 190"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-auto w-full max-w-[310px]"
-    role="img"
-    aria-label="Illustration of a custom tiered cake, not a screenshot of the website"
-  >
-    <path d="M35 160H265" stroke="#9A7B4F" strokeWidth="1" />
-    <path d="M74 155L83 145H217L226 155" stroke="#C5A265" strokeWidth="1" />
-    <path d="M91 144V96H209V144" fill="#191612" stroke="#C5A265" strokeWidth="1" />
-    <path d="M91 106C100 114 108 98 117 106C126 114 134 98 143 106C152 114 160 98 169 106C178 114 186 98 195 106C201 111 205 108 209 105" stroke="#D6BC8B" strokeWidth="1.4" />
-    <path d="M112 95V66H188V95" fill="#211D17" stroke="#C5A265" strokeWidth="1" />
-    <path d="M112 74C120 81 127 67 135 74C143 81 150 67 158 74C166 81 173 67 181 74C184 77 186 76 188 74" stroke="#D6BC8B" strokeWidth="1.4" />
-    <path d="M130 65V43H170V65" fill="#191612" stroke="#C5A265" strokeWidth="1" />
-    <path d="M130 50C136 56 142 45 148 50C154 56 160 45 166 50C168 52 169 51 170 50" stroke="#D6BC8B" strokeWidth="1.4" />
-    <path d="M150 42V30M144 35L150 29L156 35" stroke="#C5A265" strokeWidth="1" />
-    <circle cx="150" cy="23" r="3" fill="#C5A265" />
-    <circle cx="105" cy="123" r="2" fill="#C5A265" />
-    <circle cx="150" cy="132" r="2" fill="#C5A265" />
-    <circle cx="195" cy="123" r="2" fill="#C5A265" />
-    <path d="M57 170H243" stroke="#4A3F2E" strokeWidth="1" />
-  </svg>
+const WhiskFrostFolio: React.FC = () => (
+  <article className="relative overflow-hidden border-2 border-brass bg-sand-deep/55 text-kajal p-6 sm:p-10 lg:p-12 folio-shadow">
+    <img
+      src={palmLeafImg}
+      alt=""
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.14] mix-blend-multiply"
+    />
+    <div className="relative z-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-3 pb-6 border-b border-brass-line">
+        <div className="flex flex-wrap items-baseline gap-3">
+          <span className="font-serif text-[34px] leading-none text-sindoor font-semibold">II.</span>
+          <p className="font-mono text-[11px] tracking-[0.14em] text-sindoor font-medium">
+            {WHISK_FROST_PROJECT.category}
+          </p>
+        </div>
+        <p className="font-mono text-[11px] text-clay">
+          {WHISK_FROST_PROJECT.technologies.join(' · ')}
+        </p>
+      </div>
+
+      <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div className="lg:col-span-7">
+          <h3 className="font-serif text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[1.02] text-kajal font-semibold">
+            {WHISK_FROST_PROJECT.title}
+          </h3>
+          <p className="mt-3 font-serif italic text-[23px] sm:text-[27px] text-sindoor leading-snug">
+            {WHISK_FROST_PROJECT.headline}
+          </p>
+          <p className="mt-4 text-[15.5px] leading-[1.78] text-clay max-w-[62ch]">
+            {WHISK_FROST_PROJECT.description}
+          </p>
+        </div>
+
+        <div className="lg:col-span-5 border border-brass bg-sand-light/90 p-5 sm:p-6">
+          <p className="font-mono text-[10px] tracking-[0.14em] text-sindoor font-medium">
+            Why It Stands Apart
+          </p>
+          <p className="mt-2 text-[14px] leading-relaxed text-kajal-soft">
+            {WHISK_FROST_PROJECT.distinction}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <ActionBtn href={WHISK_FROST_PROJECT.liveUrl} tone="light">
+              Live Demo
+            </ActionBtn>
+            <ActionBtn href={WHISK_FROST_PROJECT.githubUrl} tone="light" secondary>
+              <Github className="h-3.5 w-3.5" aria-hidden="true" />
+              GitHub
+            </ActionBtn>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-9">
+        <WhiskFrostShowcase />
+      </div>
+
+      <ul className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-brass-line">
+        {WHISK_FROST_PROJECT.features.map((feature, idx) => (
+          <li key={feature.title} className="py-4 border-b border-brass-line/80">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-mono text-[10px] text-sindoor tabular-nums font-medium">
+                0{idx + 1}
+              </span>
+              <h4 className="font-serif text-[20px] font-semibold text-kajal">
+                {feature.title}
+              </h4>
+            </div>
+            <p className="mt-1.5 pl-6 text-[13.5px] leading-relaxed text-clay">
+              {feature.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
 );
 
-const OdinEyeIllustration: React.FC = () => (
-  <svg
-    viewBox="0 0 280 250"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-auto w-full max-w-[280px]"
-    role="img"
-    aria-label="Abstract line illustration representing OdinEye's focus and puzzle theme"
-  >
-    <circle cx="140" cy="125" r="93" stroke="#4A3F2E" />
-    <circle cx="140" cy="125" r="78" stroke="#9A7B4F" strokeOpacity=".65" strokeDasharray="2 6" />
-    <path d="M62 125C91 84 189 84 218 125C189 166 91 166 62 125Z" stroke="#D6BC8B" strokeWidth="1.2" />
-    <path d="M82 125C104 96 176 96 198 125C176 154 104 154 82 125Z" stroke="#9A7B4F" />
-    <circle cx="140" cy="125" r="28" stroke="#C5A265" />
-    <path d="M140 107V143M122 125H158M128 113L152 137M152 113L128 137" stroke="#D6BC8B" strokeWidth="1" />
-    <circle cx="140" cy="125" r="4" fill="#C5A265" />
-    <path d="M140 32V57M140 193V218M47 125H72M208 125H233" stroke="#9A7B4F" />
-    <path d="M133 45L140 36L147 45M133 205L140 214L147 205" stroke="#C5A265" />
-  </svg>
+const VisualFinderFolio: React.FC = () => (
+  <article className="relative overflow-hidden border-2 border-sindoor/75 bg-sand-light text-kajal p-6 sm:p-10 lg:p-12 folio-shadow">
+    <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-brass-line">
+      <div className="flex flex-wrap items-baseline gap-3">
+        <span className="font-serif text-[34px] leading-none text-sindoor font-semibold">III.</span>
+        <p className="font-mono text-[11px] tracking-[0.14em] text-sindoor font-medium">
+          {VISUAL_FINDER_PROJECT.category}
+        </p>
+      </div>
+
+      {/* Vermilion wax stamp style status seal */}
+      <span className="inline-flex items-center gap-2 border-2 border-sindoor bg-sindoor text-ivory px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] font-medium">
+        Status · {VISUAL_FINDER_PROJECT.status}
+      </span>
+    </div>
+
+    <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="lg:col-span-6">
+        <h3 className="font-serif text-[clamp(2.15rem,3.8vw,3.2rem)] leading-[1.05] text-kajal font-semibold">
+          {VISUAL_FINDER_PROJECT.title}
+        </h3>
+        <p className="mt-3 font-serif italic text-[22px] sm:text-[26px] text-sindoor leading-snug">
+          {VISUAL_FINDER_PROJECT.headline}
+        </p>
+        <p className="mt-4 text-[15.5px] leading-[1.78] text-clay max-w-[58ch]">
+          {VISUAL_FINDER_PROJECT.description}
+        </p>
+        <p className="mt-4 font-mono text-[11px] tracking-[0.1em] text-brass">
+          Tools currently explored · {VISUAL_FINDER_PROJECT.technologies.join(' · ')}
+        </p>
+      </div>
+
+      <div className="lg:col-span-6 border border-brass-line bg-sand p-6">
+        <p className="font-mono text-[10px] tracking-[0.14em] text-sindoor font-medium pb-3 border-b border-brass-line">
+          Current Exploration Record
+        </p>
+        <div className="divide-y divide-brass-line/80">
+          {VISUAL_FINDER_PROJECT.currentExploration.map((item) => (
+            <div key={item.number} className="py-4 grid grid-cols-[auto_90px_1fr] gap-4 items-baseline">
+              <span className="font-mono text-[11px] text-brass font-medium tabular-nums">
+                {item.number}
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.08em] text-sindoor">
+                {item.label}
+              </span>
+              <p className="text-[14.5px] text-kajal">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div className="mt-9">
+      <PipelineDiagram stages={VISUAL_FINDER_PROJECT.pipeline} />
+    </div>
+  </article>
 );
 
 export const ProjectsSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-
-  const reveal = (
-    x: number,
-    delay = 0,
-  ) => ({
-    initial: prefersReducedMotion ? undefined : { opacity: 0, x, y: 8 },
-    whileInView: prefersReducedMotion ? undefined : { opacity: 1, x: 0, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-  });
-
-  const whiskFeatures = WHISK_FROST_PROJECT.features;
-  const odinFeatures = ODINEYE_PROJECT.features.map((title) => ({
-    title,
-    description:
-      title === 'Task-gated word puzzles'
-        ? 'Complete tasks to open short word-puzzle challenges.'
-        : title === 'Focus timer'
-          ? 'Set aside focused time as part of the productivity loop.'
-          : title === 'To-do list'
-            ? 'Keep tasks visible and track what needs doing.'
-            : title === 'Animated Norse quest guide'
-              ? 'An animated guide adds a Norse-inspired thread to the experience.'
-              : title === "Today's Visions section"
-                ? 'A dedicated space for the day’s focus.'
-                : 'Solve interactive word puzzles as part of the quest.',
-  }));
+  const [activeFolio, setActiveFolio] = useState<FolioId>('whiskfrost');
+  const [viewAll, setViewAll] = useState<boolean>(false);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="projects" className="relative py-24 sm:py-32 bg-sand text-kajal scroll-mt-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="engraved-rule mb-16 sm:mb-20" aria-hidden="true" />
-        <SectionHeading
-          eyebrow="Selected Projects"
-          title="Projects"
-          subtitle="Three different problems, explored through interfaces, interaction and code."
-        />
+        <LotusDivider tone="light" className="mb-14 sm:mb-16" />
 
-        <div className="mt-14 sm:mt-20">
-          <motion.article
-            {...reveal(0)}
-            className="group border-y border-gold-line/70 py-8 sm:py-10 transition-colors duration-300 hover:border-gold/70"
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <SectionHeading
+            number="03"
+            eyebrow="Projects"
+            title="The Royal Folios"
+            subtitle="Every project is an experiment in turning an idea into something tangible. Open a folio below to explore its interactive concept world, or view all three together."
+            tone="light"
+          />
+
+          {/* Interactive Exhibition Stage vs Full Scroll Toggle */}
+          <div className="flex items-center gap-1 p-1 border border-brass-line bg-sand-deep/60 self-start lg:self-end shrink-0">
+            <button
+              type="button"
+              onClick={() => setViewAll(false)}
+              aria-pressed={!viewAll}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                !viewAll ? 'bg-kajal text-ivory' : 'text-kajal-soft hover:text-sindoor'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Folio Stage</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewAll(true)}
+              aria-pressed={viewAll}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                viewAll ? 'bg-kajal text-ivory' : 'text-kajal-soft hover:text-sindoor'
+              }`}
+            >
+              <LayoutList className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>View All Three</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Interactive Folio Selector Strip (shown in Stage mode) */}
+        {!viewAll && (
+          <div
+            className="mt-10 grid grid-cols-1 md:grid-cols-3 border border-brass-line bg-sand-light"
+            role="tablist"
+            aria-label="Project folios"
           >
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold-line/45 pb-5">
-              <div className="flex items-center gap-4">
-                <span className="font-display text-2xl text-gold-soft transition-colors group-hover:text-gold">
-                  {WHISK_FROST_PROJECT.number}
-                </span>
-                <span className="h-5 w-px bg-gold-line" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory-dim">
-                  {WHISK_FROST_PROJECT.category}
-                </span>
-              </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold-soft">
-                Design · Preview · Order
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-              <motion.div {...reveal(-12)} className="lg:col-span-5">
-                <h3 className="font-display text-3xl font-semibold tracking-[0.01em] text-ivory sm:text-4xl">
-                  {WHISK_FROST_PROJECT.title}
-                </h3>
-                <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-gold-soft sm:text-[28px]">
-                  {WHISK_FROST_PROJECT.headline}
-                </p>
-                <p className="mt-5 text-sm leading-[1.8] text-ivory-muted sm:text-base">
-                  {WHISK_FROST_PROJECT.description}
-                </p>
-
-                <div className="mt-6 border-l border-gold/70 pl-4">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-gold-soft">
-                    What makes it different?
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/90">
-                    {WHISK_FROST_PROJECT.difference}
-                  </p>
-                </div>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <ProjectLink href={WHISK_FROST_PROJECT.liveUrl}>Live Demo</ProjectLink>
-                  <ProjectLink href={WHISK_FROST_PROJECT.githubUrl} secondary>
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    GitHub
-                  </ProjectLink>
-                </div>
-                <div className="mt-7">
-                  <Technologies items={WHISK_FROST_PROJECT.technologies} />
-                </div>
-              </motion.div>
-
-              <motion.div {...reveal(12, 0.08)} className="lg:col-span-7">
-                <div className="grid grid-cols-1 items-center gap-5 border border-gold-line/55 bg-stone-950/55 p-5 sm:grid-cols-[minmax(150px,0.8fr)_1.2fr] sm:p-7">
-                  <div className="flex justify-center">
-                    <CakeIllustration />
+            {FOLIO_TABS.map((tab, idx) => {
+              const isActive = activeFolio === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFolio(tab.id)}
+                  className={`relative p-5 sm:p-6 text-left transition-colors ${
+                    idx < 2 ? 'border-b md:border-b-0 md:border-r border-brass-line' : ''
+                  } ${
+                    isActive
+                      ? 'bg-kajal text-ivory'
+                      : 'text-kajal hover:bg-sand-deep/55'
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span
+                      className={`font-serif text-[26px] leading-none font-semibold ${
+                        isActive ? 'text-haldi-soft' : 'text-sindoor'
+                      }`}
+                    >
+                      {tab.roman}.
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] tracking-[0.12em] ${
+                        isActive ? 'text-haldi-soft' : 'text-clay-muted'
+                      }`}
+                    >
+                      {isActive ? 'Open Folio' : 'Inspect'}
+                    </span>
                   </div>
-                  <div className="sm:border-l sm:border-gold-line/45 sm:pl-6">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-gold-soft">
-                      Design Your Custom Cake
-                    </p>
-                    <p className="mt-3 font-serif text-xl leading-snug text-ivory">
-                      Make choices. Watch the cake take shape.
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-ivory-muted">
-                      The cake drawing is illustrative, not a screenshot. The real builder lets the live preview and displayed price respond to the selected options.
-                    </p>
-                    <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-ivory-dim">
-                      Flavour · Size · Tiers · Frosting · Toppings
-                    </p>
-                  </div>
-                </div>
-
-                <p className="mb-3 mt-7 font-mono text-[9px] uppercase tracking-[0.17em] text-ivory-dim">
-                  Inside the experience
-                </p>
-                <FeatureList
-                  items={whiskFeatures}
-                  prefersReducedMotion={prefersReducedMotion}
-                  columns
-                />
-              </motion.div>
-            </div>
-          </motion.article>
-
-          <motion.article
-            {...reveal(0, 0.04)}
-            className="group border-b border-gold-line/70 py-8 sm:py-10 transition-colors duration-300 hover:border-gold/70"
-          >
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold-line/45 pb-5">
-              <div className="flex items-center gap-4">
-                <span className="font-display text-2xl text-gold-soft transition-colors group-hover:text-gold">
-                  {ODINEYE_PROJECT.number}
-                </span>
-                <span className="h-5 w-px bg-gold-line" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory-dim">
-                  {ODINEYE_PROJECT.category}
-                </span>
-              </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-gold-soft">
-                Tasks · Focus · Puzzles
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              <motion.div {...reveal(-12)} className="order-2 lg:order-1 lg:col-span-5">
-                <div className="flex min-h-[250px] flex-col items-center justify-center border border-gold-line/45 bg-stone-950/45 px-5 py-6">
-                  <OdinEyeIllustration />
-                  <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.16em] text-ivory-dim">
-                    Focus → task completion → puzzle
+                  <p className="mt-2 font-serif text-[21px] font-semibold leading-snug">
+                    {tab.title}
                   </p>
-                </div>
+                  <p
+                    className={`mt-1 text-[12.5px] ${
+                      isActive ? 'text-ivory-muted' : 'text-clay'
+                    }`}
+                  >
+                    {tab.subtitle}
+                  </p>
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeFolioUnderline"
+                      className="absolute inset-x-0 bottom-0 h-[3px] bg-haldi-bright"
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Active Unfolded Folio Stage OR Full Three-Project Scroll */}
+        <div className="mt-8">
+          {!viewAll ? (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeFolio}
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18, scale: 0.99 }}
+                animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12, scale: 0.99 }}
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {activeFolio === 'odineye' && <OdinEyeFolio />}
+                {activeFolio === 'whiskfrost' && <WhiskFrostFolio />}
+                {activeFolio === 'visualfinder' && <VisualFinderFolio />}
               </motion.div>
-
-              <motion.div {...reveal(12, 0.08)} className="order-1 lg:order-2 lg:col-span-7">
-                <h3 className="font-display text-3xl font-semibold tracking-[0.01em] text-ivory sm:text-4xl">
-                  OdinEye
-                </h3>
-                <p className="mt-5 max-w-2xl font-serif text-2xl leading-snug text-gold-soft sm:text-[28px]">
-                  {ODINEYE_PROJECT.headline}
-                </p>
-                <p className="mt-5 max-w-2xl text-sm leading-[1.8] text-ivory-muted sm:text-base">
-                  {ODINEYE_PROJECT.description}
-                </p>
-
-                <FeatureList
-                  items={odinFeatures}
-                  prefersReducedMotion={prefersReducedMotion}
-                  columns
-                />
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <ProjectLink href={ODINEYE_PROJECT.liveUrl}>Live Demo</ProjectLink>
-                  <ProjectLink href={ODINEYE_PROJECT.githubUrl} secondary>
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    GitHub
-                  </ProjectLink>
-                </div>
-                <div className="mt-6">
-                  <Technologies items={ODINEYE_PROJECT.technologies} />
-                </div>
-              </motion.div>
+            </AnimatePresence>
+          ) : (
+            <div className="space-y-14">
+              {[OdinEyeFolio, WhiskFrostFolio, VisualFinderFolio].map((FolioComp, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 24 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <FolioComp />
+                </motion.div>
+              ))}
             </div>
-          </motion.article>
-
-          <motion.article
-            {...reveal(0, 0.05)}
-            className="grid grid-cols-1 gap-7 border-b border-gold-line/70 py-8 sm:py-10 lg:grid-cols-12 lg:gap-12"
-          >
-            <div className="lg:col-span-4">
-              <div className="flex items-center gap-4">
-                <span className="font-display text-2xl text-gold-soft">
-                  03
-                </span>
-                <span className="h-5 w-px bg-gold-line" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory-dim">
-                  Computer Vision · Research
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-semibold tracking-[0.01em] text-ivory sm:text-3xl">
-                {EXPLORATION_CONTENT.project.title}
-              </h3>
-              <span className="mt-4 inline-flex border border-copper/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold-soft">
-                In Progress
-              </span>
-            </div>
-
-            <div className="lg:col-span-8">
-              <p className="max-w-3xl text-sm leading-relaxed text-ivory-muted sm:text-base">
-                {EXPLORATION_CONTENT.project.description}
-              </p>
-              <div className="mt-6 grid grid-cols-1 gap-x-6 sm:grid-cols-3">
-                {[
-                  ['01', 'Exploring', 'Image preprocessing · Python · OpenCV'],
-                  ['02', 'Investigating', 'Feature extraction'],
-                  ['03', 'Planned', 'Nearest-neighbour similarity search'],
-                ].map(([number, status, detail]) => (
-                  <div key={number} className="border-t border-gold-line/55 py-4">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-gold-soft">
-                      {number} · {status}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-ivory/90">
-                      {detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.article>
+          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #211b16;
+    color: #e8ddc6;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: #211b16;
+    background-image:
+      radial-gradient(ellipse 75% 48% at 74% 12%, rgba(164, 123, 75, 0.11), transparent 64%),
+      radial-gradient(ellipse 65% 45% at 14% 52%, rgba(107, 57, 45, 0.08), transparent 62%),
+      radial-gradient(ellipse 70% 45% at 80% 88%, rgba(48, 37, 28, 0.55), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(164, 123, 75, 0.34);
+    color: #f4ecdb;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 1.5px solid #b99a72;
+    outline-offset: 4px;
+  }
+}
+
+/* Subtle mineral / palm-leaf paper texture overlaid very quietly */
+.archive-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+/* Subtle horizontal palm-leaf ruling for manuscript panels */
+.palm-leaf-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(164, 123, 75, 0.055) 31px,
+    rgba(164, 123, 75, 0.055) 32px
+  );
+}
+
+/* Restrained geometric drafting grid inspired by Aryabhata-era diagrams */
+.coordinate-grid {
+  background-image:
+    linear-gradient(to right, rgba(164, 123, 75, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 123, 75, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Chola-inspired architectural notched corner marks */
+.chola-frame {
+  position: relative;
+}
+
+.chola-frame::before,
+.chola-frame::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: rgba(164, 123, 75, 0.65);
+  border-style: solid;
+}
+
+.chola-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.chola-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Engraved horizontal section divider with subtle bronze center diamond */
+.archive-rule {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(164, 123, 75, 0) 0%,
+    rgba(164, 123, 75, 0.32) 18%,
+    rgba(185, 154, 114, 0.55) 50%,
+    rgba(164, 123, 75, 0.32) 82%,
+    rgba(164, 123, 75, 0) 100%
+  );
+}
+
+/* Subtle warm parchment folio surface */
+.manuscript-surface {
+  background:
+    linear-gradient(155deg, rgba(214, 196, 161, 0.085) 0%, rgba(48, 37, 28, 0.72) 55%, rgba(33, 27, 22, 0.92) 100%);
+}
+
+/* Subtle portrait shadow keeping depth restrained */
+.portrait-depth {
+  box-shadow: 0 26px 64px -22px rgba(12, 9, 6, 0.75);
+}
+
+/* Tabular numeral helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle underline hover transition for editorial links */
+.archive-link {
+  position: relative;
+}
+
+.archive-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #b99a72;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archive-link:hover::after,
+.archive-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom warm bronze scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #191410;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4d3c2b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a47b4b;
+}
